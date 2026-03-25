@@ -1,0 +1,2 @@
+🚀 Collaborative AI Workspace - Landing Page
+A modern, high-performance landing page built for a project management and AI collaboration platform. This project was developed to demonstrate skills in responsive web design, component-based architecture, and modern UI/UX principles.
