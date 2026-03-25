@@ -3,171 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Positioning Practice - Task 22</title>
+    <title>Task 22 - Positioning Practice</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- No custom <style> tag. scroll-smooth goes on <body> as a Tailwind class -->
+    <style>
+        /* Smooth scrolling for anchor links */
+        html { scroll-behavior: smooth; }
+    </style>
 </head>
+<body class="bg-white text-slate-900 font-sans">
 
-<!-- scroll-smooth: Tailwind utility for smooth anchor scrolling, replaces html { scroll-behavior: smooth } -->
-<body class="scroll-smooth bg-white text-gray-800">
-
-    <!--
-        STICKY POSITIONING — sticky top-0
-        This navbar stays in normal document flow (takes up space).
-        Once the user scrolls past it, it "sticks" to the top of the viewport.
-        z-50 keeps it above all other content while sticking.
-        Without z-50, content scrolling underneath could overlap it.
-    -->
-    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center">
-        <p class="font-bold text-lg">Project</p>
-
-        <div class="flex items-center gap-6 text-sm text-gray-600">
-            <a href="#about" class="hover:text-black">About</a>
-            <a href="#demo" class="hover:text-black">Demo</a>
-
-            <!--
-                RELATIVE + ABSOLUTE (small inline example in navbar)
-                The parent <span> is relative — it is the anchor for the dot badge.
-                The dot uses absolute + -top-1 + -right-1 to sit in the top-right
-                corner of the button, not the top-right corner of the whole page.
-            -->
-            <span class="relative">
-                <button class="bg-black text-white px-4 py-2 rounded-full text-sm">
-                    Get started
-                </button>
-                <!-- absolute dot: positions itself inside the relative span above -->
-                <span class="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full"></span>
-            </span>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 px-6 py-4 flex justify-between items-center">
+        <div class="text-xl font-bold tracking-tighter">
+            PROJ<span class="text-orange-500">✦</span>
         </div>
+        
+        <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
+            <a href="#" class="text-gray-500 hover:text-orange-500 transition-colors">Product</a>
+            <a href="#" class="text-gray-500 hover:text-orange-500 transition-colors">Resources</a>
+            <a href="#" class="text-gray-500 hover:text-orange-500 transition-colors">Log in</a>
+            <button class="bg-black text-white px-5 py-2 rounded-full hover:bg-orange-600 hover:scale-105 transition-all">
+                Sign Up
+            </button>
+        </div>
+
+        <div class="md:hidden text-2xl cursor-pointer">☰</div>
     </nav>
 
-
-    <!--
-        SECTION 1 — Hero
-        relative on the outer div so the floating badge can use absolute inside it.
-        The badge with absolute top-4 right-4 stays inside this hero section,
-        not at the top-right of the whole page.
-    -->
-    <section id="about" class="relative bg-orange-50 px-6 py-20 text-center">
-
-        <h1 class="text-5xl font-bold mb-4">
-            Write, plan, share.
-        </h1>
-        <p class="text-gray-600 text-lg mb-8 max-w-xl mx-auto">
-            A simple workspace. Built as a practice exercise to learn Tailwind positioning.
-        </p>
-
-        <div class="flex justify-center gap-4">
-            <button class="bg-black text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800">
-                Get AI free
-            </button>
-            <button class="border border-gray-300 px-6 py-3 rounded-lg font-semibold hover:bg-gray-50">
-                Request a demo
-            </button>
-        </div>
-
-        <!--
-            ABSOLUTE inside RELATIVE parent (this section)
-            top-4 right-4 = 16px from the top and right edges of the section above.
-            If I removed "relative" from the <section>, this badge would jump
-            to the top-right of the nearest positioned ancestor instead.
-            I tested this — removing relative breaks the placement completely.
-        -->
-        <div class="absolute top-4 right-4 bg-white border border-gray-200 rounded-xl px-4 py-2 text-sm shadow">
-            ✦ 12 tasks done today
-        </div>
-    </section>
-
-
-    <!--
-        SECTION 2 — Dashboard mockup with multiple absolute badges
-        Another relative + absolute example, this time with three absolute children
-        each anchored to a different corner of the same parent box.
-    -->
-    <section id="demo" class="px-6 py-16 max-w-4xl mx-auto">
-        <h2 class="text-2xl font-bold mb-2 text-center">Dashboard preview</h2>
-        <p class="text-gray-500 text-center mb-10 text-sm">
-            The gray box is <code class="bg-gray-100 px-1 rounded">relative</code>.
-            The three badges use <code class="bg-gray-100 px-1 rounded">absolute</code> to anchor to its corners.
-        </p>
-
-        <!--
-            relative parent — all absolute children below position themselves
-            relative to this box, not the page.
-        -->
-        <div class="relative bg-gray-100 rounded-2xl h-72 border border-gray-200 flex items-center justify-center">
-            <p class="text-gray-400 text-sm">[ dashboard screenshot would go here ]</p>
-
-            <!-- top-left badge: absolute, anchored to top-left of parent -->
-            <div class="absolute top-4 left-4 bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs shadow">
-                📋 Tasks: 12 done
-            </div>
-
-            <!-- bottom-left badge: absolute, anchored to bottom-left of parent -->
-            <div class="absolute bottom-4 left-4 bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs shadow">
-                ✓ Status: <span class="text-green-600 font-semibold">On Track</span>
-            </div>
-
-            <!-- right-center badge: top-1/2 + -translate-y-1/2 centers it vertically -->
-            <div class="absolute right-4 top-1/2 -translate-y-1/2 bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs shadow text-center">
-                <div class="flex -space-x-2 mb-1">
-                    <div class="w-6 h-6 rounded-full bg-blue-300 border-2 border-white"></div>
-                    <div class="w-6 h-6 rounded-full bg-green-300 border-2 border-white"></div>
-                    <div class="w-6 h-6 rounded-full bg-pink-300 border-2 border-white"></div>
+    <header class="relative bg-orange-50 pt-16 pb-32 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+            
+            <div class="w-full md:w-1/2 text-center md:text-left space-y-6">
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">
+                    Write and plan. <br>
+                    <span class="text-gray-400">Simplified.</span>
+                </h1>
+                <p class="text-lg text-gray-600 max-w-md mx-auto md:mx-0">
+                    A positioning exercise demonstrating relative and absolute layouts with Tailwind CSS.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <button class="bg-black text-white px-8 py-3 rounded-lg font-bold hover:shadow-xl active:scale-95 transition-all">
+                        Get Started
+                    </button>
+                    <button class="border border-gray-300 px-8 py-3 rounded-lg font-bold hover:bg-white transition-colors">
+                        View Demo
+                    </button>
                 </div>
-                <p class="text-gray-500">+5 online</p>
+            </div>
+
+            <div class="relative w-full md:w-1/2 mt-10 md:mt-0">
+                
+                <div class="rounded-xl shadow-2xl border border-gray-200 overflow-hidden transform hover:-rotate-1 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" 
+                         alt="Dashboard" class="w-full grayscale-[20%]">
+                </div>
+
+                <div class="absolute -top-6 -left-4 bg-white p-4 rounded-xl shadow-xl border border-gray-100 flex items-center gap-3 group hover:-translate-y-2 transition-transform cursor-default">
+                    <div class="bg-orange-100 p-2 rounded-lg group-hover:bg-orange-500 group-hover:text-white transition-colors">📋</div>
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase">Today's Tasks</p>
+                        <p class="text-sm font-bold">12 Active Projects</p>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-12 -left-8 bg-green-500 text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-lg animate-bounce">
+                    ✓ System Online
+                </div>
+
+                <div class="absolute top-1/2 -right-6 bg-white p-3 rounded-lg shadow-lg border flex flex-col items-center gap-1 hover:scale-110 transition-transform">
+                    <div class="flex -space-x-2">
+                        <div class="w-6 h-6 rounded-full bg-blue-400 border-2 border-white"></div>
+                        <div class="w-6 h-6 rounded-full bg-purple-400 border-2 border-white"></div>
+                    </div>
+                    <span class="text-[10px] font-bold text-gray-500">+3 Active</span>
+                </div>
+
             </div>
         </div>
-    </section>
+    </header>
 
-
-    <!-- Extra content so the page is tall enough to actually scroll -->
-    <section class="px-6 py-16 max-w-4xl mx-auto">
-        <h2 class="text-2xl font-bold mb-6">Positioning summary</h2>
-
-        <div class="space-y-4 text-gray-600 leading-relaxed">
-            <p>
-                <code class="bg-gray-100 px-1 rounded font-mono">sticky</code> — stays in normal flow.
-                After scrolling past it, it locks to the viewport edge you set (top-0 here).
-            </p>
-            <p>
-                <code class="bg-gray-100 px-1 rounded font-mono">relative</code> — stays in normal flow.
-                Its main job is to be the containing block for absolute children inside it.
-            </p>
-            <p>
-                <code class="bg-gray-100 px-1 rounded font-mono">absolute</code> — removed from normal flow.
-                Positions itself against the nearest ancestor with relative, absolute, fixed, or sticky.
-            </p>
-            <p>
-                <code class="bg-gray-100 px-1 rounded font-mono">fixed</code> — removed from normal flow.
-                Locks to the viewport. Stays in the same screen position even while scrolling.
-                See the chat button in the bottom-right corner.
-            </p>
-        </div>
-    </section>
-
-    <!-- Extra scroll space to observe sticky and fixed behaviour -->
-    <div class="h-64 bg-gray-50 flex items-center justify-center text-gray-300 text-sm">
-        scroll through this space — navbar stays stuck, chat button stays fixed
-    </div>
-
-
-    <!--
-        FIXED POSITIONING — fixed bottom-6 right-6
-        Removed from document flow entirely.
-        bottom-6 right-6 = always 24px from the bottom-right of the SCREEN (viewport).
-        No matter how far the user scrolls, this stays in the same screen spot.
-        z-50 keeps it on top of everything else.
-
-        Key difference from sticky:
-        sticky is relative to the scroll container and respects document flow.
-        fixed is always relative to the viewport and ignores document flow completely.
-    -->
-    <div class="fixed bottom-6 right-6 z-50">
-        <button class="bg-black text-white px-4 py-3 rounded-full shadow-lg hover:bg-gray-800">
-            💬 Chat
-        </button>
-    </div>
+    <footer class="py-10 text-center border-t border-gray-100 text-sm text-gray-400">
+        Positioning Practice &bull; Student Assignment &bull; 2026
+    </footer>
 
 </body>
 </html>
